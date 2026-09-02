@@ -56,6 +56,15 @@
             padding: 50px 20px 60px;
         }
 
+        /* Page Title */
+        .page-title {
+            font-size: 1.8rem;
+            font-weight: 300;
+            letter-spacing: 1.5px;
+            color: #222222;
+            margin-bottom: 25px;
+        }
+
         /* Two-Column Side-by-Side Layout */
         .content-container {
             display: flex;
@@ -72,14 +81,6 @@
             text-align: left;
         }
 
-        .text-column h2 {
-            font-size: 1.8rem;
-            font-weight: 300;
-            letter-spacing: 1.5px;
-            color: #222222;
-            margin-bottom: 25px;
-        }
-
         .text-column p {
             margin-bottom: 20px;
         }
@@ -87,7 +88,7 @@
         /* Image Column (Scaled down by 10%) */
         .image-column {
             flex-shrink: 0;
-            width: 270px; /* Reduced to 10% smaller than standard side-column size */
+            width: 270px;
         }
 
         .image-column img {
@@ -112,6 +113,10 @@
 
         /* Mobile Responsive Adjustments */
         @media (max-width: 768px) {
+            .page-title {
+                text-align: center;
+            }
+
             .content-container {
                 flex-direction: column-reverse;
                 align-items: center;
@@ -120,10 +125,6 @@
             .image-column {
                 width: 80%;
                 margin-bottom: 30px;
-            }
-
-            .text-column h2 {
-                text-align: center;
             }
         }
     </style>
@@ -144,11 +145,11 @@
     </header>
 
     <main>
+        <h2 class="page-title">Rachel and Chris</h2>
+
         <div class="content-container">
             
             <div class="text-column">
-                <h2>Rachel and Chris</h2>
-                
                 <p>We believe change works best when it fits your life. At R & C Creative Solutions, we work with you to create thoughtful, bespoke approaches shaped by your values, circumstances, and way of working — so new habits feel natural.</p>
                 
                 <p>Life changes, and needs do too. When things feel stuck, we help you move forward through doing, reflecting, and choosing the next step together. There is no right or wrong — only decisions. Our mission is to help your vision become part of everyday life.</p>
