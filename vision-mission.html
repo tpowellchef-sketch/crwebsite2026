@@ -99,22 +99,68 @@
             letter-spacing: 0.5px;
             color: #222222;
             margin-top: 28px;
-            margin-bottom: 14px;
+            margin-bottom: 16px;
             line-height: 1.4;
         }
 
+        /* Interactive Principles List */
         .principles-list {
             list-style: disc;
             padding-left: 22px;
             margin-bottom: 20px;
         }
 
-        .principles-list li {
-            margin-bottom: 10px;
+        .principle-item {
+            margin-bottom: 12px;
+            cursor: pointer;
         }
 
-        .principles-list li:last-child {
+        .principle-item:last-child {
             margin-bottom: 0;
+        }
+
+        .principle-title {
+            font-weight: bold;
+            color: #222222;
+            display: inline-block;
+            transition: color 0.2s ease;
+        }
+
+        /* Colon appears only when expanded (hover, focus, or active click) */
+        .principle-item:hover .principle-title::after,
+        .principle-item:focus-within .principle-title::after,
+        .principle-item.is-open .principle-title::after {
+            content: ":";
+        }
+
+        .principle-item:hover .principle-title,
+        .principle-item:focus-within .principle-title,
+        .principle-item.is-open .principle-title {
+            color: #000000;
+        }
+
+        /* Smooth collapsible drawer */
+        .principle-panel {
+            display: grid;
+            grid-template-rows: 0fr;
+            transition: grid-template-rows 0.28s ease;
+        }
+
+        .principle-item:hover .principle-panel,
+        .principle-item:focus-within .principle-panel,
+        .principle-item.is-open .principle-panel {
+            grid-template-rows: 1fr;
+        }
+
+        .principle-panel-inner {
+            overflow: hidden;
+        }
+
+        .principle-body {
+            padding-top: 4px;
+            padding-bottom: 4px;
+            color: #444444;
+            font-size: 1rem;
         }
 
         /* Image Column - Matches Text Height and Stays on Right */
@@ -182,7 +228,7 @@
         <h1 class="page-title">Vision &amp; Mission</h1>
 
         <div class="content-container">
-            <!-- Left Side: Subheadings, Paragraphs, and Principles List -->
+            <!-- Left Side: Subheadings, Paragraphs, and Interactive Principles List -->
             <div class="text-column">
 
                 <h3>Our Uniqueness</h3>
@@ -191,10 +237,41 @@
                 <h2 class="principles-heading">Programme delivery can be flexible and underpinned by these core principles:</h2>
 
                 <ul class="principles-list">
-                    <li><strong>Naming What Matters:</strong> We’ll dig into what matters to you—across relationships, work, health and the fun stuff. Then we’ll look at how your values line up with what your team and organisation care about too.</li>
-                    <li><strong>Building autonomy:</strong> When what you do matches what you value, you don’t need someone else to keep you motivated. You just... are. And when things get tricky, you bounce back more quickly.</li>
-                    <li><strong>Team Connectivity:</strong> Something lovely happens when people share what they care about. Teams get each other, talk more openly, and find solutions more naturally and speedily.</li>
-                    <li><strong>Integration with existing systems:</strong> Don’t worry, we’re not adding to your “To do” list. Our programme will fit in with whatever systems you already have; supervision, appraisals and meetings. Our aim is for you to get more from what you already have.</li>
+                    <li class="principle-item" tabindex="0">
+                        <span class="principle-title">Naming What Matters</span>
+                        <div class="principle-panel">
+                            <div class="principle-panel-inner">
+                                <p class="principle-body">We’ll dig into what matters to you—across relationships, work, health and the fun stuff. Then we’ll look at how your values line up with what your team and organisation care about too.</p>
+                            </div>
+                        </div>
+                    </li>
+
+                    <li class="principle-item" tabindex="0">
+                        <span class="principle-title">Building autonomy</span>
+                        <div class="principle-panel">
+                            <div class="principle-panel-inner">
+                                <p class="principle-body">When what you do matches what you value, you don’t need someone else to keep you motivated. You just... are. And when things get tricky, you bounce back more quickly.</p>
+                            </div>
+                        </div>
+                    </li>
+
+                    <li class="principle-item" tabindex="0">
+                        <span class="principle-title">Team Connectivity</span>
+                        <div class="principle-panel">
+                            <div class="principle-panel-inner">
+                                <p class="principle-body">Something lovely happens when people share what they care about. Teams get each other, talk more openly, and find solutions more naturally and speedily.</p>
+                            </div>
+                        </div>
+                    </li>
+
+                    <li class="principle-item" tabindex="0">
+                        <span class="principle-title">Integration with existing systems</span>
+                        <div class="principle-panel">
+                            <div class="principle-panel-inner">
+                                <p class="principle-body">Don’t worry, we’re not adding to your “To do” list. Our programme will fit in with whatever systems you already have; supervision, appraisals and meetings. Our aim is for you to get more from what you already have.</p>
+                            </div>
+                        </div>
+                    </li>
                 </ul>
 
             </div>
@@ -210,6 +287,16 @@
         <p>© R &amp; C Creative Solutions. All rights reserved.</p>
         <p>info@randccreativesolutions.com</p>
     </footer>
+
+    <script>
+        // Also allow tap/click toggle so touch devices or users who want it pinned open can toggle it
+        document.querySelectorAll('.principle-item').forEach((item) => {
+            item.addEventListener('click', (e) => {
+                if (e.target.closest('a')) return;
+                item.classList.toggle('is-open');
+            });
+        });
+    </script>
 
 </body>
 </html>
