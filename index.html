@@ -175,13 +175,15 @@
             display: flex;
             align-items: center;
             justify-content: flex-end;
-            gap: 24px;
+            gap: 20px;
         }
 
         .member-logos img {
-            height: 120px;
-            max-width: 220px;
+            height: 88px;
             width: auto;
+            max-width: none;
+            object-fit: contain;
+            flex-shrink: 0;
             display: block;
             mix-blend-mode: multiply;
         }
