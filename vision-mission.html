@@ -105,14 +105,19 @@
 
         /* Interactive Principles List */
         .principles-list {
-            list-style: disc;
-            padding-left: 22px;
+            list-style: none;
+            padding-left: 0;
             margin-bottom: 20px;
         }
 
         .principle-item {
             margin-bottom: 12px;
             cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+
+        .principle-item:hover {
+            transform: translateX(3px);
         }
 
         .principle-item:last-child {
@@ -122,21 +127,42 @@
         .principle-title {
             font-weight: bold;
             color: #222222;
-            display: inline-block;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
             transition: color 0.2s ease;
         }
 
-        /* Colon appears only when expanded (hover, focus, or active click) */
-        .principle-item:hover .principle-title::after,
-        .principle-item:focus-within .principle-title::after,
-        .principle-item.is-open .principle-title::after {
-            content: ":";
+        .principle-title::before {
+            content: "+";
+            font-weight: normal;
+            color: #777777;
+            font-size: 1rem;
+            line-height: 1;
+            width: 14px;
+            text-align: center;
+            transition: color 0.2s ease;
         }
 
         .principle-item:hover .principle-title,
         .principle-item:focus-within .principle-title,
         .principle-item.is-open .principle-title {
             color: #000000;
+        }
+
+        .principle-item:hover .principle-title::before,
+        .principle-item:focus-within .principle-title::before,
+        .principle-item.is-open .principle-title::before {
+            content: "\2013";
+            color: #222222;
+        }
+
+        /* Colon appears only when expanded */
+        .principle-item:hover .principle-title::after,
+        .principle-item:focus-within .principle-title::after,
+        .principle-item.is-open .principle-title::after {
+            content: ":";
+            margin-left: -4px;
         }
 
         /* Smooth collapsible drawer */
@@ -157,7 +183,8 @@
         }
 
         .principle-body {
-            padding-top: 4px;
+            padding-top: 6px;
+            padding-left: 22px;
             padding-bottom: 4px;
             color: #444444;
             font-size: 1rem;
@@ -289,7 +316,6 @@
     </footer>
 
     <script>
-        // Also allow tap/click toggle so touch devices or users who want it pinned open can toggle it
         document.querySelectorAll('.principle-item').forEach((item) => {
             item.addEventListener('click', (e) => {
                 if (e.target.closest('a')) return;
