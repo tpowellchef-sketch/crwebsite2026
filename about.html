@@ -85,10 +85,12 @@
             margin-bottom: 20px;
         }
 
-        /* Image Column (Scaled down by 10%) */
+        /* Image Column (Sticky on desktop, scaled down by 10%) */
         .image-column {
             flex-shrink: 0;
             width: 270px;
+            position: sticky;
+            top: 30px;
         }
 
         .image-column img {
@@ -124,6 +126,7 @@
 
             .image-column {
                 width: 80%;
+                position: static;
                 margin-bottom: 30px;
             }
         }
